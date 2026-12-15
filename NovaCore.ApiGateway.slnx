@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/NovaCore.Gateway.Yarp/NovaCore.Gateway.Yarp.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NovaCore.Gateway.Yarp.UnitTests/NovaCore.Gateway.Yarp.UnitTests.csproj" />
+  </Folder>
 </Solution>
