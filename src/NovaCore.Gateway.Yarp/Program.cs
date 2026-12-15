@@ -56,6 +56,7 @@ app.UseMiddleware<CorrelationIdMiddleware>();
 if (CorsSetup.GetOrigins(app.Configuration).Length > 0)
     app.UseCors(CorsSetup.PolicyName);
 
+app.UseMiddleware<PathAudienceMiddleware>();
 app.UseAuthentication();
 app.UseMiddleware<GatewayAuthorizationMiddleware>();
 

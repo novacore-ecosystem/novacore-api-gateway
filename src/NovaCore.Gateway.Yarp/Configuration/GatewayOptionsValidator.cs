@@ -20,6 +20,9 @@ internal static class GatewayOptionsValidator
         foreach (var (key, service) in enabled)
             errors.AddRange(ValidateService(key, service));
 
+        if (options.BlockedPaths.Concat(options.AllowedPaths).Any(x => !IsRootedPath(x)))
+            errors.Add("Gateway:BlockedPaths and Gateway:AllowedPaths must all start with '/'.");
+
         var duplicated = enabled
             .GroupBy(x => x.Value.Path.TrimEnd('/'), StringComparer.OrdinalIgnoreCase)
             .Where(x => x.Count() > 1)
