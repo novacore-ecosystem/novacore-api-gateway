@@ -1,0 +1,24 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.8.1" />
+    <PackageVersion Include="Shouldly" Version="4.3.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
+
+    <!-- NovaCore building blocks -->
+    <PackageVersion Include="NovaCore.BuildingBlock.Observability.Logging" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Observability.Logging.Seq" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Observability.Tracing" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.SharedKernel" Version="0.4.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Vault" Version="0.2.0" />
+  </ItemGroup>
+
+</Project>
