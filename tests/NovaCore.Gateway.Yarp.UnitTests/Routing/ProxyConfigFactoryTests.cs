@@ -11,7 +11,9 @@ public sealed class ProxyConfigFactoryTests
 
         var product = routes.Single(x => x.RouteId == "product");
         product.Match.Path.ShouldBe("/api/product/{**catch-all}");
-        product.Transforms!.Single()["PathRemovePrefix"].ShouldBe("/api/product");
+        product.Transforms!
+            .Single()["PathRemovePrefix"]
+            .ShouldBe("/api/product");
     }
 
     [Fact]
@@ -42,14 +44,21 @@ public sealed class ProxyConfigFactoryTests
         var clusters = ProxyConfigFactory.BuildClusters(TestOptions.Gateway());
 
         clusters.Count.ShouldBe(2);
-        clusters.Single(x => x.ClusterId == "product").Destinations!["product"].Address.ShouldBe("http://product:8080");
+        clusters
+            .Single(x => x.ClusterId == "product")
+            .Destinations!["product"]
+            .Address
+            .ShouldBe("http://product:8080");
     }
 
     [Theory]
     [InlineData("/api/product/items", "product", "/items")]
     [InlineData("/api/product", "product", "")]
     [InlineData("/hubs/chat/negotiate", "chat", "/hubs/chat/negotiate")]
-    public void Find_PathOfAService_ReturnsTheServiceAndTheRelativePath(string path, string name, string relative)
+    public void Find_PathOfAService_ReturnsTheServiceAndTheRelativePath(
+        string path,
+        string name,
+        string relative)
     {
         var found = ServiceLookup.Find(TestOptions.Gateway(), path);
 

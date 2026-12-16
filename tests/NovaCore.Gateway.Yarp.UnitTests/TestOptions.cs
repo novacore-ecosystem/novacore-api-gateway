@@ -13,7 +13,7 @@ internal static class TestOptions
                 Url = "http://product:8080",
                 Name = "Product",
                 Path = "/api/product",
-                AnonymousPaths = ["/public/"]
+                AnonymousPaths = ["/public/"],
             },
             ["chat"] = new()
             {
@@ -21,8 +21,8 @@ internal static class TestOptions
                 Name = "Chat",
                 Path = "/api/chat",
                 RequireAuth = false,
-                PassThroughPaths = ["/hubs/chat"]
-            }
-        }
+                PassThroughPaths = ["/hubs/chat"],
+            },
+        },
     };
 }

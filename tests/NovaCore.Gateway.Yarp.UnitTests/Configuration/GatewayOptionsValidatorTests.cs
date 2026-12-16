@@ -25,7 +25,15 @@ public sealed class GatewayOptionsValidatorTests
     {
         var options = new GatewayOptions
         {
-            Services = new() { ["x"] = new() { Url = "nope", Name = "", Path = "api" } }
+            Services = new()
+            {
+                ["x"] = new()
+                {
+                    Url = "nope",
+                    Name = "",
+                    Path = "api",
+                },
+            },
         };
 
         var errors = GatewayOptionsValidator.Validate(options);
@@ -37,7 +45,12 @@ public sealed class GatewayOptionsValidatorTests
     public void Validate_DuplicatedPath_Fails()
     {
         var options = TestOptions.Gateway();
-        options.Services["other"] = new() { Url = "http://o:8080", Name = "Other", Path = "/api/product/" };
+        options.Services["other"] = new()
+        {
+            Url = "http://o:8080",
+            Name = "Other",
+            Path = "/api/product/",
+        };
 
         var errors = GatewayOptionsValidator.Validate(options);
 
@@ -48,7 +61,13 @@ public sealed class GatewayOptionsValidatorTests
     public void Validate_DisabledServiceIsIgnored()
     {
         var options = TestOptions.Gateway();
-        options.Services["off"] = new() { Url = "bad", Name = "", Path = "x", Enabled = false };
+        options.Services["off"] = new()
+        {
+            Url = "bad",
+            Name = "",
+            Path = "x",
+            Enabled = false,
+        };
 
         var errors = GatewayOptionsValidator.Validate(options);
 
@@ -58,7 +77,12 @@ public sealed class GatewayOptionsValidatorTests
     [Fact]
     public void JwtSettings_WeakKey_Fails()
     {
-        var jwt = new JwtSettings { SecretKey = "short", Issuer = "i", Audience = "a" };
+        var jwt = new JwtSettings
+        {
+            SecretKey = "short",
+            Issuer = "i",
+            Audience = "a",
+        };
 
         jwt.Validate().ShouldContain(x => x.Contains("SecretKey"));
     }

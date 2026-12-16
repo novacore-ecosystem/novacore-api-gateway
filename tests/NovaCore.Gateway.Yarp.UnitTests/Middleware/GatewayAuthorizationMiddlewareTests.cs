@@ -20,7 +20,10 @@ public sealed class GatewayAuthorizationMiddlewareTests
         public Microsoft.Extensions.FileProviders.IFileProvider ContentRootFileProvider { get; set; } = null!;
     }
 
-    private static async Task<(int Status, bool Reached)> Run(string path, bool authenticated, string environment = "Production")
+    private static async Task<(int Status, bool Reached)> Run(
+        string path,
+        bool authenticated,
+        string environment = "Production")
     {
         var reached = false;
         var middleware = new GatewayAuthorizationMiddleware(
@@ -44,7 +47,9 @@ public sealed class GatewayAuthorizationMiddlewareTests
     [Fact]
     public async Task Invoke_ProtectedPathWithoutToken_Answers401()
     {
-        var (status, reached) = await Run("/api/product/items", authenticated: false);
+        var (status, reached) = await Run(
+            "/api/product/items",
+            authenticated: false);
 
         status.ShouldBe(401);
         reached.ShouldBeFalse();
@@ -61,7 +66,9 @@ public sealed class GatewayAuthorizationMiddlewareTests
     [Fact]
     public async Task Invoke_AnonymousPath_PassesOn()
     {
-        var (_, reached) = await Run("/api/product/public/brands", authenticated: false);
+        var (_, reached) = await Run(
+            "/api/product/public/brands",
+            authenticated: false);
 
         reached.ShouldBeTrue();
     }
@@ -85,7 +92,10 @@ public sealed class GatewayAuthorizationMiddlewareTests
     [Fact]
     public async Task Invoke_DocumentInDevelopment_PassesOn()
     {
-        var (_, reached) = await Run("/api/product/swagger/v1/swagger.json", authenticated: false, "Development");
+        var (_, reached) = await Run(
+            "/api/product/swagger/v1/swagger.json",
+            authenticated: false,
+            "Development");
 
         reached.ShouldBeTrue();
     }
@@ -93,7 +103,9 @@ public sealed class GatewayAuthorizationMiddlewareTests
     [Fact]
     public async Task Invoke_DocumentInProduction_Answers401()
     {
-        var (status, _) = await Run("/api/product/swagger/v1/swagger.json", authenticated: false);
+        var (status, _) = await Run(
+            "/api/product/swagger/v1/swagger.json",
+            authenticated: false);
 
         status.ShouldBe(401);
     }

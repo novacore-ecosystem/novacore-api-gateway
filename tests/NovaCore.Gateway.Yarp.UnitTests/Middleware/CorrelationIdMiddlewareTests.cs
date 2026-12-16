@@ -14,7 +14,10 @@ public sealed class CorrelationIdMiddlewareTests
 
         await new CorrelationIdMiddleware(_ => Task.CompletedTask).InvokeAsync(context);
 
-        Guid.TryParse(context.Request.Headers[HeaderKeyConstant.CorrelationId], out _).ShouldBeTrue();
+        Guid.TryParse(
+            context.Request.Headers[HeaderKeyConstant.CorrelationId],
+            out _)
+            .ShouldBeTrue();
     }
 
     [Fact]
@@ -25,6 +28,9 @@ public sealed class CorrelationIdMiddlewareTests
 
         await new CorrelationIdMiddleware(_ => Task.CompletedTask).InvokeAsync(context);
 
-        context.Request.Headers[HeaderKeyConstant.CorrelationId].ToString().ShouldBe("abc");
+        context.Request
+            .Headers[HeaderKeyConstant.CorrelationId]
+            .ToString()
+            .ShouldBe("abc");
     }
 }
