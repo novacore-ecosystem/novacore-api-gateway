@@ -15,7 +15,8 @@ internal static class ProxyConfigFactory
     {
         List<RouteConfig> routes = [];
 
-        foreach (var (key, service) in options.Services.Where(x => x.Value.Enabled))
+        var enabledServices = options.Services.Where(x => x.Value.Enabled);
+        foreach (var (key, service) in enabledServices)
         {
             var prefix = service.Path.TrimEnd('/');
             routes.Add(new RouteConfig

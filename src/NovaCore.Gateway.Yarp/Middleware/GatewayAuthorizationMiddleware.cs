@@ -22,9 +22,14 @@ public sealed class GatewayAuthorizationMiddleware(
         var path = context.Request.Path.Value ?? string.Empty;
         var found = ServiceLookup.Find(options, path);
 
-        if (found is not null
-            && !NeedsNoToken(found.Value.Service, found.Value.RelativePath, path, environment)
-            && context.User.Identity?.IsAuthenticated != true)
+        var requiresSignIn = found is not null
+            && !NeedsNoToken(
+                found.Value.Service,
+                found.Value.RelativePath,
+                path,
+                environment)
+            && context.User.Identity?.IsAuthenticated != true;
+        if (requiresSignIn)
         {
             context.Response.StatusCode = StatusCodes.Status401Unauthorized;
             await context.Response.WriteAsJsonAsync(new

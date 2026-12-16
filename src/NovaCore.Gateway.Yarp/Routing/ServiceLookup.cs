@@ -14,7 +14,8 @@ internal static class ServiceLookup
         GatewayOptions options,
         string path)
     {
-        foreach (var service in options.Services.Values.Where(x => x.Enabled))
+        var enabledServices = options.Services.Values.Where(x => x.Enabled);
+        foreach (var service in enabledServices)
         {
             if (service.PassThroughPaths.Any(x => IsUnder(path, x)))
                 return (service, path);
