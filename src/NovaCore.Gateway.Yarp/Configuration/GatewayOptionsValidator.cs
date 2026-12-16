@@ -3,7 +3,7 @@ namespace NovaCore.Gateway.Yarp.Configuration;
 internal static class GatewayOptionsValidator
 {
     /// <summary>
-    /// Lists every problem of the gateway settings.
+    /// Lists every problem of the gateway settings
     /// </summary>
     /// <param name="options">Gateway options</param>
     /// <returns>The problems; empty when the settings are valid</returns>
@@ -24,7 +24,9 @@ internal static class GatewayOptionsValidator
             errors.Add("Gateway:BlockedPaths and Gateway:AllowedPaths must all start with '/'.");
 
         var duplicated = enabled
-            .GroupBy(x => x.Value.Path.TrimEnd('/'), StringComparer.OrdinalIgnoreCase)
+            .GroupBy(
+                x => x.Value.Path.TrimEnd('/'),
+                StringComparer.OrdinalIgnoreCase)
             .Where(x => x.Count() > 1)
             .Select(x => $"Path '{x.Key}' is used by more than one service.");
         errors.AddRange(duplicated);
@@ -33,12 +35,14 @@ internal static class GatewayOptionsValidator
     }
 
     /// <summary>
-    /// Lists the problems of one service.
+    /// Lists the problems of one service
     /// </summary>
     /// <param name="key">Service key</param>
     /// <param name="service">Service options</param>
     /// <returns>The problems</returns>
-    private static List<string> ValidateService(string key, ServiceOptions service)
+    private static List<string> ValidateService(
+        string key,
+        ServiceOptions service)
     {
         List<string> errors = [];
         var prefix = $"Gateway:Services:{key}";
@@ -58,5 +62,6 @@ internal static class GatewayOptionsValidator
         return errors;
     }
 
-    private static bool IsRootedPath(string path) => path.StartsWith('/') && path.Trim('/').Length > 0;
+    private static bool IsRootedPath(
+        string path) => path.StartsWith('/') && path.Trim('/').Length > 0;
 }

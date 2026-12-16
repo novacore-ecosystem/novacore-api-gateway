@@ -5,7 +5,7 @@ internal static class CorsSetup
     internal const string PolicyName = "browser";
 
     /// <summary>
-    /// Allows the configured browser origins with credentials; none means no cross-origin access.
+    /// Allows the configured browser origins with credentials; none means no cross-origin access
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -18,20 +18,24 @@ internal static class CorsSetup
         if (origins.Length == 0)
             return services.AddCors();
 
-        services.AddCors(cors => cors.AddPolicy(PolicyName, policy => policy
-            .WithOrigins(origins)
-            .AllowAnyMethod()
-            .AllowAnyHeader()
-            .AllowCredentials()));
+        services.AddCors(cors => cors.AddPolicy(
+            PolicyName,
+            policy => policy
+                .WithOrigins(origins)
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials()));
 
         return services;
     }
 
     /// <summary>
-    /// Reads the browser origins.
+    /// Reads the browser origins
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>A collection of origins</returns>
     internal static string[] GetOrigins(IConfiguration configuration)
-        => configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+        => configuration
+            .GetSection("Cors:AllowedOrigins")
+            .Get<string[]>() ?? [];
 }

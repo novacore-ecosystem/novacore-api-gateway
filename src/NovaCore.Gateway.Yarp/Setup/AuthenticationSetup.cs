@@ -13,7 +13,7 @@ internal static class AuthenticationSetup
     private const string _accessTokenQuery = "access_token";
 
     /// <summary>
-    /// Validates bearer tokens with the same signing settings as the services: signature, issuer, audience and lifetime.
+    /// Validates bearer tokens with the same signing settings as the services: signature, issuer, audience and lifetime
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -36,17 +36,20 @@ internal static class AuthenticationSetup
                 bearer.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.SecretKey)),
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(jwt.SecretKey)),
                     ValidateIssuer = true,
                     ValidIssuer = jwt.Issuer,
                     ValidateAudience = true,
                     ValidAudience = jwt.Audience,
                     ValidateLifetime = true,
-                    ClockSkew = TimeSpan.Zero
+                    ClockSkew = TimeSpan.Zero,
                 };
                 bearer.Events = new JwtBearerEvents
                 {
-                    OnMessageReceived = context => ReadHubToken(context, gateway)
+                    OnMessageReceived = context => ReadHubToken(
+                        context,
+                        gateway),
                 };
             });
 
@@ -54,12 +57,14 @@ internal static class AuthenticationSetup
     }
 
     /// <summary>
-    /// Takes the token of a real-time connection from the query string, since browsers cannot set headers on it.
+    /// Takes the token of a real-time connection from the query string, since browsers cannot set headers on it
     /// </summary>
     /// <param name="context">Message received context</param>
     /// <param name="gateway">Gateway options</param>
     /// <returns>A completed task</returns>
-    private static async Task ReadHubToken(MessageReceivedContext context, GatewayOptions gateway)
+    private static async Task ReadHubToken(
+        MessageReceivedContext context,
+        GatewayOptions gateway)
     {
         var path = context.Request.Path.Value ?? string.Empty;
         var token = context.Request.Query[_accessTokenQuery].ToString();

@@ -7,7 +7,7 @@ namespace NovaCore.Gateway.Yarp.Routing;
 internal static class ProxyConfigFactory
 {
     /// <summary>
-    /// Builds a prefix route and one unchanged route per pass-through path for every enabled service.
+    /// Builds a prefix route and one unchanged route per pass-through path for every enabled service
     /// </summary>
     /// <param name="options">Gateway options</param>
     /// <returns>The routes</returns>
@@ -22,8 +22,14 @@ internal static class ProxyConfigFactory
             {
                 RouteId = key,
                 ClusterId = key,
-                Match = new RouteMatch { Path = $"{prefix}/{{**catch-all}}" },
-                Transforms = [new Dictionary<string, string> { ["PathRemovePrefix"] = prefix }]
+                Match = new RouteMatch
+                {
+                    Path = $"{prefix}/{{**catch-all}}",
+                },
+                Transforms = [new Dictionary<string, string>
+                {
+                    ["PathRemovePrefix"] = prefix,
+                }],
             });
 
             var index = 0;
@@ -33,7 +39,10 @@ internal static class ProxyConfigFactory
                 {
                     RouteId = $"{key}:pass-through:{index++}",
                     ClusterId = key,
-                    Match = new RouteMatch { Path = $"{path.TrimEnd('/')}/{{**catch-all}}" }
+                    Match = new RouteMatch
+                    {
+                        Path = $"{path.TrimEnd('/')}/{{**catch-all}}",
+                    },
                 });
             }
         }
@@ -42,7 +51,7 @@ internal static class ProxyConfigFactory
     }
 
     /// <summary>
-    /// Builds one cluster with a single destination for every enabled service.
+    /// Builds one cluster with a single destination for every enabled service
     /// </summary>
     /// <param name="options">Gateway options</param>
     /// <returns>The clusters</returns>
@@ -55,8 +64,11 @@ internal static class ProxyConfigFactory
                 ClusterId = x.Key,
                 Destinations = new Dictionary<string, DestinationConfig>
                 {
-                    [x.Key] = new() { Address = x.Value.Url }
-                }
+                    [x.Key] = new()
+                    {
+                        Address = x.Value.Url,
+                    },
+                },
             })
             .ToList();
 

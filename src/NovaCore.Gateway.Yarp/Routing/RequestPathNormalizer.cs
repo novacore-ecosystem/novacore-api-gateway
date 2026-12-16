@@ -3,7 +3,7 @@ namespace NovaCore.Gateway.Yarp.Routing;
 internal static class RequestPathNormalizer
 {
     /// <summary>
-    /// Turns a request path into the one form that is both checked and forwarded.
+    /// Turns a request path into the one form that is both checked and forwarded
     /// </summary>
     /// <param name="path">Request path as the server decoded it</param>
     /// <param name="normalized">Path with one leading slash, no empty or dot segments and no path parameters</param>
@@ -45,7 +45,7 @@ internal static class RequestPathNormalizer
     }
 
     /// <summary>
-    /// Whether a path is the prefix or lies below it, comparing whole segments without case.
+    /// Whether a path is the prefix or lies below it, comparing whole segments without case
     /// </summary>
     /// <param name="path">Normalized path</param>
     /// <param name="prefix">Prefix starting with a slash</param>
@@ -57,7 +57,9 @@ internal static class RequestPathNormalizer
         var trimmed = prefix.TrimEnd('/');
 
         return path.Equals(trimmed, StringComparison.OrdinalIgnoreCase)
-            || path.StartsWith(trimmed + "/", StringComparison.OrdinalIgnoreCase);
+            || path.StartsWith(
+                trimmed + "/",
+                StringComparison.OrdinalIgnoreCase);
     }
 
     private static string StripParameters(string segment)

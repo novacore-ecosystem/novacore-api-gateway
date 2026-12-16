@@ -6,13 +6,15 @@ namespace NovaCore.Gateway.Yarp.Setup;
 internal static class GatewaySetup
 {
     /// <summary>
-    /// Reads and checks the gateway settings; the process stops with the list of problems when they are wrong.
+    /// Reads and checks the gateway settings; the process stops with the list of problems when they are wrong
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>The gateway options</returns>
     internal static GatewayOptions ReadOptions(IConfiguration configuration)
     {
-        var options = configuration.GetSection(GatewayOptions.Section).Get<GatewayOptions>() ?? new();
+        var options = configuration
+            .GetSection(GatewayOptions.Section)
+            .Get<GatewayOptions>() ?? new();
         var errors = GatewayOptionsValidator.Validate(options);
         if (errors.Count > 0)
             throw new InvalidOperationException($"Invalid gateway settings: {string.Join(" ", errors)}");
@@ -21,7 +23,7 @@ internal static class GatewaySetup
     }
 
     /// <summary>
-    /// Registers the gateway: options, token validation, CORS, health and the reverse proxy.
+    /// Registers the gateway: options, token validation, CORS, health and the reverse proxy
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>

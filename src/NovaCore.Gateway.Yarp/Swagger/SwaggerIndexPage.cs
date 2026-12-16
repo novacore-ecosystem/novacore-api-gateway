@@ -9,7 +9,7 @@ internal static class SwaggerIndexPage
     private const string _version = "5.11.0";
 
     /// <summary>
-    /// Builds a page that lists the API documents of every enabled service that publishes one.
+    /// Builds a page that lists the API documents of every enabled service that publishes one
     /// </summary>
     /// <param name="options">Gateway options</param>
     /// <returns>The html of the page</returns>
@@ -52,5 +52,6 @@ internal static class SwaggerIndexPage
             """;
     }
 
-    private static string Escape(string text) => WebUtility.HtmlEncode(text).Replace("'", "\\'");
+    private static string Escape(
+        string text) => WebUtility.HtmlEncode(text).Replace("'", "\\'");
 }

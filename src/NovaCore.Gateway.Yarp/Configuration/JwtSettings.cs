@@ -2,15 +2,15 @@ namespace NovaCore.Gateway.Yarp.Configuration;
 
 public sealed class JwtSettings
 {
-    /// <summary>Signing key shared with the services.</summary>
+    /// <summary>Signing key shared with the services</summary>
     public string SecretKey { get; set; } = string.Empty;
-    /// <summary>Expected issuer.</summary>
+    /// <summary>Expected issuer</summary>
     public string Issuer { get; set; } = string.Empty;
-    /// <summary>Expected audience.</summary>
+    /// <summary>Expected audience</summary>
     public string Audience { get; set; } = string.Empty;
 
     /// <summary>
-    /// Lists what is missing or too weak.
+    /// Lists what is missing or too weak
     /// </summary>
     /// <returns>The problems; empty when the settings are valid</returns>
     public List<string> Validate()

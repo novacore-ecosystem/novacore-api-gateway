@@ -27,17 +27,32 @@ builder.Configuration
         optional: true,
         reloadOnChange: false);
 
-var vault = builder.Configuration.GetSection("Vault").Get<VaultOptions>() ?? new();
+var vault = builder.Configuration
+    .GetSection("Vault")
+    .Get<VaultOptions>() ?? new();
 await builder.Configuration.AddVaultSecretsAsync(vault);
 
 builder.Host.UseSerilog((context, config) => config
-    .ConfigureAppLogging("gateway-yarp", context.Configuration.GetSection("Logging:App").Get<AppLoggingOptions>())
-    .WriteToSeq(context.Configuration.GetSection("Logging:Seq").Get<SeqLoggingOptions>() ?? new() { Enabled = false }));
+    .ConfigureAppLogging(
+        "gateway-yarp",
+        context.Configuration
+            .GetSection("Logging:App")
+            .Get<AppLoggingOptions>())
+    .WriteToSeq(
+        context.Configuration
+            .GetSection("Logging:Seq")
+            .Get<SeqLoggingOptions>() ?? new()
+            {
+                Enabled = false,
+            }));
 
 builder.WebHost.ConfigureKestrel(options =>
 {
-    var httpPort = int.Parse(builder.Configuration["ASPNETCORE_HTTP_PORT"] ?? "8080");
-    options.ListenAnyIP(httpPort, listen => listen.Protocols = HttpProtocols.Http1);
+    var httpPort = int.Parse(
+        builder.Configuration["ASPNETCORE_HTTP_PORT"] ?? "8080");
+    options.ListenAnyIP(
+        httpPort,
+        listen => listen.Protocols = HttpProtocols.Http1);
 });
 
 var gateway = GatewaySetup.ReadOptions(builder.Configuration);
@@ -45,7 +60,12 @@ builder.Services
     .AddGateway(builder.Configuration, gateway)
     .AddOtlpTracing(
         "gateway-yarp",
-        builder.Configuration.GetSection("Tracing").Get<TracingOptions>() ?? new() { Enabled = false });
+        builder.Configuration
+            .GetSection("Tracing")
+            .Get<TracingOptions>() ?? new()
+            {
+                Enabled = false,
+            });
 
 var app = builder.Build();
 
@@ -60,12 +80,14 @@ app.UseMiddleware<PathAudienceMiddleware>();
 app.UseAuthentication();
 app.UseMiddleware<GatewayAuthorizationMiddleware>();
 
-app.MapGet("/swagger", () => Results.Content(SwaggerIndexPage.Render(gateway), "text/html"));
+app.MapGet(
+    "/swagger",
+    () => Results.Content(SwaggerIndexPage.Render(gateway), "text/html"));
 app.MapReverseProxy();
 
 app.Run();
 
 /// <summary>
-/// Entry point marker used by tests.
+/// Entry point marker used by tests
 /// </summary>
 public partial class Program;
