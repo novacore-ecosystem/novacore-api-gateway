@@ -1,4 +1,3 @@
-using NovaCore.Gateway.Yarp.Configuration;
 using NovaCore.Gateway.Yarp.Routing;
 
 namespace NovaCore.Gateway.Yarp.Middleware;

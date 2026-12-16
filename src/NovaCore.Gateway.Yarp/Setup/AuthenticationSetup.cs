@@ -3,7 +3,6 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
-using NovaCore.Gateway.Yarp.Configuration;
 using NovaCore.Gateway.Yarp.Routing;
 
 namespace NovaCore.Gateway.Yarp.Setup;

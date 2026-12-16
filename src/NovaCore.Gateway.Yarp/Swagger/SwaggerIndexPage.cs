@@ -1,6 +1,5 @@
 using System.Net;
 
-using NovaCore.Gateway.Yarp.Configuration;
 
 namespace NovaCore.Gateway.Yarp.Swagger;
 
