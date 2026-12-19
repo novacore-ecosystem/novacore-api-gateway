@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- Personal settings files are never published -->
+  <ItemGroup>
+    <Content Update="appsettings*.secret*.json" CopyToPublishDirectory="Never" />
+    <None Update="appsettings*.secret*.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+</Project>

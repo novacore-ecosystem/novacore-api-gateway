@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>NovaCore.Gateway.Yarp</RootNamespace>
+    <AssemblyName>NovaCore.Gateway.Yarp</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Observability.Logging" />
+    <PackageReference Include="NovaCore.BuildingBlock.Observability.Logging.Seq" />
+    <PackageReference Include="NovaCore.BuildingBlock.Observability.Tracing" />
+    <PackageReference Include="NovaCore.BuildingBlock.SharedKernel" />
+    <PackageReference Include="NovaCore.BuildingBlock.Vault" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Yarp.ReverseProxy" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NovaCore.Gateway.Yarp.UnitTests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+# Local tooling
+.codegraph/
+.wolf/
+.claude/
+CLAUDE.md
+local-docs/
+
+# Build output
+bin/
+obj/
+TestResults/
+
+# IDE
+.vs/
+.idea/
+*.user
+
+# Secrets
+.env
+.env.*
+!.env.template
+# Personal settings of any environment, in any letter case
+[Aa]pp[Ss]ettings*.[Ss][Ee][Cc][Rr][Ee][Tt]*.json
