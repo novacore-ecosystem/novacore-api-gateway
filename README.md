@@ -2,6 +2,11 @@
 
 API gateway implementations of NovaCore. Each implementation is a project under `src/`.
 
+## Place in NovaCore
+**Serves:** the single entry point for all frontends and public widgets: routing by prefix, token validation, CORS, realtime hubs and one documentation page.
+**Does not own:** any business logic; services own their data and rules.
+**Used by:** every frontend app.
+
 | Project | What |
 |---|---|
 | `src/NovaCore.Gateway.Yarp` | YARP reverse proxy: prefix routing, token validation, CORS, hubs, one documentation page |
