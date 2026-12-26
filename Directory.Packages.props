@@ -14,7 +14,7 @@
     <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
 
     <!-- NovaCore building blocks -->
-    <PackageVersion Include="NovaCore.BuildingBlock.Observability.Logging" Version="0.2.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Observability.Logging" Version="0.2.1" />
     <PackageVersion Include="NovaCore.BuildingBlock.Web.RequestLogging" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Observability.Logging.Seq" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Observability.Tracing" Version="0.1.0" />
