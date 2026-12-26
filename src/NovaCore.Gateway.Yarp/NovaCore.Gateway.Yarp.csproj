@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <PackageReference Include="NovaCore.BuildingBlock.Observability.Logging" />
+    <PackageReference Include="NovaCore.BuildingBlock.Web.RequestLogging" />
     <PackageReference Include="NovaCore.BuildingBlock.Observability.Logging.Seq" />
     <PackageReference Include="NovaCore.BuildingBlock.Observability.Tracing" />
     <PackageReference Include="NovaCore.BuildingBlock.SharedKernel" />
